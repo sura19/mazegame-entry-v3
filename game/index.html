@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringwright — the maze that turns</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>RINGWRIGHT</h1>
+    <p class="tag">The maze that <b>turns</b>: every ring wall rotates, so the gaps keep moving.
+    Ride the rings to the golden EXIT at the centre.</p>
+  </div>
+  <nav id="levels" aria-label="Levels"></nav>
+</header>
+<main>
+  <section id="board-wrap">
+    <canvas id="board" width="760" height="640" aria-label="Ringwright maze board"></canvas>
+    <div id="banner" hidden></div>
+    <div id="win" hidden>
+      <h2 id="win-title">Centre reached!</h2>
+      <div id="win-stars" aria-label="Stars earned"></div>
+      <p id="win-stats"></p>
+      <button id="win-next" type="button">Next ring →</button>
+      <button id="win-again" type="button">Play again</button>
+    </div>
+  </section>
+  <aside>
+    <div id="turn-box">
+      <div>
+        <strong id="turn-label">RINGS TURN IN 4s</strong>
+        <span id="turn-note">gaps shift one step — plan your crossing</span>
+      </div>
+      <div id="turn-bar"><i id="turn-fill"></i></div>
+    </div>
+    <p class="map-label">CHART — fills in as you explore</p>
+    <canvas id="minimap" width="440" height="112" aria-label="Exploration chart"></canvas>
+    <h2 id="level-name">Level 1 · First Turn</h2>
+    <p id="level-note"></p>
+    <div id="stats"></div>
+    <p id="message" role="status"></p>
+    <ul id="legend">
+      <li><i class="sw gap"></i> green chevrons = a gap you can cross</li>
+      <li><i class="sw hedge"></i> hedge blocks the ring · <i class="sw thorn"></i> thorns cost +3s</li>
+      <li><i class="sw star"></i> stars hide in far segments</li>
+    </ul>
+    <div id="tools">
+      <button id="brake" type="button">⏸ Brake rings <span id="brake-n"></span></button>
+      <button id="nudge" type="button">↻ Nudge wall <span id="nudge-n"></span></button>
+    </div>
+    <div id="buttons">
+      <button id="restart" type="button">Restart</button>
+      <button id="new-maze" type="button">New maze</button>
+      <button id="sound" type="button">Sound: on</button>
+    </div>
+    <div id="pad" aria-label="Move pad">
+      <button data-move="in" type="button" aria-label="Move inward">▲ in</button>
+      <button data-move="left" type="button" aria-label="Move anticlockwise">◀</button>
+      <button data-move="out" type="button" aria-label="Move outward">▼ out</button>
+      <button data-move="right" type="button" aria-label="Move clockwise">▶</button>
+    </div>
+  </aside>
+</main>
+<footer>Move: <b>← →</b> roll · <b>↑</b> cross at a green gap · <b>↓</b> back out · <b>Space</b> brake · <b>E</b> nudge · click a side to roll · <b>R</b> restarts. Wrong segments cost time.</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
